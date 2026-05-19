@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tg-vacancy-filter"
+version = "0.1.0"
+description = "Telegram bot for vacancy monitoring with Claude-powered AI filtering"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "agentforge_ru", email = "agentforge-ru@users.noreply.github.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+    "feedparser>=6.0.10",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+]
+keywords = ["telegram", "bot", "ai", "claude", "vacancy", "jobs", "filter"]
+
+[project.urls]
+Homepage = "https://github.com/agentforge-ru/tg-vacancy-filter-bot"
+Issues = "https://github.com/agentforge-ru/tg-vacancy-filter-bot/issues"
+
+[project.scripts]
+tg-vacancy-filter = "tg_vacancy_filter.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,37 @@
+# Sources to monitor. Currently supported: rss
+sources:
+  - type: rss
+    name: HH.ru Python
+    url: https://hh.ru/search/vacancy.rss?text=python+backend&area=1
+  - type: rss
+    name: Habr Career Python
+    url: https://career.habr.com/vacancies/rss?q=python
+  # - type: rss
+  #   name: HH remote
+  #   url: https://hh.ru/search/vacancy.rss?text=remote+python&schedule=remote
+
+# Filtering criteria. Claude reads each vacancy against this.
+criteria:
+  hard:
+    - "Stack must include Python and one of: FastAPI, Django, Flask, asyncio"
+    - "Level: middle or senior (3+ years experience). NOT junior or trainee"
+    - "Format: remote-friendly (full remote, hybrid, or remote-OK)"
+    - "Location: Russia, CIS countries, or remote-EU acceptable"
+
+  soft:
+    - "B2B SaaS or developer tools companies preferred"
+    - "Team size: 5-50 people preferred (not solo founder, not 1000+ corp)"
+    - "Avoid: pure crypto, gambling, adtech, MLM"
+
+# Numeric score 1-10 from Claude. Only score >= this is forwarded.
+score_threshold: 7
+
+# Anthropic model. Suggested: claude-haiku-4-5 for cost (~$0.001/vacancy)
+model: claude-haiku-4-5
+
+# How often to poll sources, in minutes.
+poll_interval_minutes: 60
+
+# Delivery mode: "instant" forwards each match immediately,
+# "daily_digest" batches matches into one message per day.
+delivery_mode: instant
